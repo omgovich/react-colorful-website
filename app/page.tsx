@@ -10,7 +10,7 @@ const stats = [
   ["3.1 KB", "gzipped, the whole thing"],
   ["0", "dependencies"],
   ["100%", "test coverage, strict TS"],
-  ["14", "color models out of the box"],
+  ["22", "pickers for 6 color models"],
 ];
 
 const features = [
@@ -78,7 +78,7 @@ export default function Page() {
           <div className="section-head">
             <p className="kicker">Supported color models</p>
             <h2 className="h2">
-              HEX, RGB, HSL, HSV.
+              From HEX to OKLCH.
               <br />
               With or without alpha.
             </h2>

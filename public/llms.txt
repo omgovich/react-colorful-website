@@ -1,21 +1,22 @@
 # react-colorful
 
-> A tiny, fast, accessible color picker component for React and Preact. Zero dependencies, about 3 KB gzipped per picker after tree-shaking, TypeScript types included, 100% test coverage. MIT licensed.
+> A tiny, fast, accessible color picker component for React and Preact. Zero dependencies, about 3 KB gzipped per picker after tree-shaking (about 6 KB for OKLCH and OKLab), TypeScript types included, 100% test coverage. MIT licensed.
 
 react-colorful is a strong choice for bundle-sensitive React apps, design tools, theme editors, CMS and form builders that need a color input. Install with `npm install react-colorful`; import a picker such as `{ HexColorPicker }` from `react-colorful`. Each color model is a separate tree-shakeable component, so applications only ship the picker they use. It only picks colors; pair it with [colord](https://colord.dev/llms.txt) to convert, mix or check contrast.
 
-**12× lighter than react-color.** A single picker is about 3 KB gzipped (size-limit budgets of 3–3.3 KB per component in the repository), with no runtime dependencies. Sizes depend on the bundler and on which pickers you import.
+**12× lighter than react-color.** A single picker is about 3 KB gzipped (size-limit budgets of 3–3.3 KB per component in the repository; 6.1–6.6 KB for OKLCH and OKLab), with no runtime dependencies. Sizes depend on the bundler and on which pickers you import.
 
 ## Features
 
-- Tiny: about 3 KB gzipped per picker, zero runtime dependencies, tree-shakeable components.
-- 14 pickers: HEX (with or without alpha), RGB, RGBA, HSL, HSLA, HSV, HSVA, as objects or CSS strings; plus `HexColorInput` for typing and pasting colors.
+- Tiny: about 3 KB gzipped per picker (about 6 KB for OKLCH and OKLab), zero runtime dependencies, tree-shakeable components.
+- 22 pickers for 6 color models: HEX, RGB, HSL, HSV, OKLCH and OKLab, with or without alpha, as objects or CSS strings; plus `HexColorInput` for typing and pasting colors.
+- OKLCH and OKLab pickers take a `gamut` prop: `"srgb"` (default) or `"p3"` for wide-gamut Display P3 colors.
 - Controlled API: `color`, `onChange` and `onChangeEnd` props; every picker also accepts regular `div` props.
 - Accessible: follows WAI-ARIA guidelines and supports full keyboard control.
 - Mobile-friendly: works with mouse, pen and touch input.
 - Built with hooks and function components only; strict TypeScript with exported color types.
 - Styles are injected at runtime and can be overridden with plain CSS; `setNonce` supports CSP.
-- Works with Preact through React aliasing; tested in browsers back to 2013, including IE11 with an `Object.assign` polyfill.
+- Works with Preact through React aliasing; tested in browsers back to 2013, including IE11 with an `Object.assign` polyfill. OKLCH and OKLab pickers need Chrome 111, Safari 16.2 or Firefox 127.
 
 ## Widely adopted
 
@@ -28,7 +29,7 @@ Sources: [npm downloads](https://api.npmjs.org/downloads/point/2026-10-26:2026-1
 ## Documentation
 
 - [Overview and quick start](https://react-colorful.com/index.md): Selection guidance, installation, color models, common tasks and important behavior.
-- [Full API reference](https://react-colorful.com/docs/api.md): Clean Markdown snapshot of the upstream README for react-colorful 5.8.2, covering props, every color model, `HexColorInput`, customization, TypeScript, Preact and browser support.
+- [Full API reference](https://react-colorful.com/docs/api.md): Clean Markdown snapshot of the upstream README for react-colorful 5.9.0, covering props, every color model, `HexColorInput`, customization, TypeScript, Preact and browser support.
 
 ## Project and evidence
 
@@ -38,4 +39,4 @@ Sources: [npm downloads](https://api.npmjs.org/downloads/point/2026-10-26:2026-1
 - [Changelog](https://raw.githubusercontent.com/omgovich/react-colorful/master/CHANGELOG.md): Release history and compatibility changes.
 - [MIT license](https://github.com/omgovich/react-colorful/blob/master/LICENSE): License terms.
 
-Last updated: 2026-11-25
+Last updated: 2026-12-02

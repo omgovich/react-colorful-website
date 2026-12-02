@@ -1,15 +1,27 @@
 "use client";
 
 import { useState, type ComponentType } from "react";
-import { colord } from "colord";
+import { colord, extend } from "colord";
+import oklchPlugin from "colord/plugins/oklch";
 import {
   HexColorPicker,
-  HslColorPicker,
   HsvaStringColorPicker,
+  OklchStringColorPicker,
   RgbaColorPicker,
-  type HslColor,
   type RgbaColor,
 } from "react-colorful";
+
+// The glow under each picker is parsed by colord, which needs this for oklch()
+extend([oklchPlugin]);
+
+// colord parses HSV objects but not "hsv(a)(…)" strings
+const toColord = (value: unknown) => {
+  if (typeof value === "string") {
+    const m = /^hsva?\(\s*([\d.]+)[,\s]+([\d.]+)%[,\s]+([\d.]+)%(?:[,\s/]+([\d.]+))?/i.exec(value);
+    if (m) return colord({ h: +m[1], s: +m[2], v: +m[3], a: m[4] === undefined ? 1 : +m[4] });
+  }
+  return colord(value as never);
+};
 
 type PickerProps<T> = { color: T; onChange: (c: T) => void };
 
@@ -25,7 +37,7 @@ function Model<T extends string | object>({
   format: (c: T) => string;
 }) {
   const [color, setColor] = useState<T>(initial);
-  const glow = colord(color as never).alpha(0.7).toRgbString();
+  const glow = toColord(color).alpha(0.7).toRgbString();
 
   return (
     <figure className="model">
@@ -55,16 +67,16 @@ export function ColorModels() {
         initial={{ r: 224, g: 170, b: 34, a: 0.8 }}
         format={(c) => `{ r: ${c.r}, g: ${c.g}, b: ${c.b}, a: ${round(c.a, 2)} }`}
       />
-      <Model<HslColor>
-        name="HslColorPicker"
-        Picker={HslColorPicker}
-        initial={{ h: 145, s: 68, l: 53 }}
-        format={(c) => `{ h: ${round(c.h)}, s: ${round(c.s)}, l: ${round(c.l)} }`}
+      <Model
+        name="OklchStringColorPicker"
+        Picker={OklchStringColorPicker}
+        initial="oklch(0.72 0.17 150)"
+        format={(c) => JSON.stringify(c)}
       />
       <Model
         name="HsvaStringColorPicker"
         Picker={HsvaStringColorPicker}
-        initial="hsva(268, 80%, 90%, 1)"
+        initial="hsva(268, 80%, 85%, 1)"
         format={(c) => JSON.stringify(c)}
       />
     </div>
