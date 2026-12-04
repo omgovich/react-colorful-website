@@ -1,6 +1,7 @@
 import { Hero } from "@/components/Hero";
 import { ColorModels } from "@/components/ColorModels";
 import { ColordSection } from "@/components/ColordSection";
+import { GamutSection } from "@/components/GamutSection";
 import { CopyButton } from "@/components/CopyButton";
 import { MeshGradient } from "@/components/MeshGradient";
 import { hexPalette } from "@/lib/palette";
@@ -78,13 +79,15 @@ export default function Page() {
           <div className="section-head">
             <p className="kicker">Supported color models</p>
             <h2 className="h2">
-              From HEX to OKLCH.
+              Built for modern CSS.
               <br />
-              With or without alpha.
+              From HEX to OKLCH.
             </h2>
           </div>
           <ColorModels />
         </section>
+
+        <GamutSection />
 
         <section id="code" className="section code">
           <div className="code-copy">

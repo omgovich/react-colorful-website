@@ -529,6 +529,266 @@ button {
   color: var(--ink-2);
 }
 
+/* ---------- Gamut (OKLCH / P3) ---------- */
+
+.gamut {
+  background: var(--ink);
+  color: #fff;
+}
+
+.gamut .kicker,
+.gamut .lead {
+  color: rgb(255 255 255 / 0.6);
+}
+
+.gamut-lead {
+  max-width: 560px;
+}
+
+.gamut-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.gamut-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+.gamut-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.segmented button {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.65);
+  transition: background 0.2s, color 0.2s;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--ink);
+}
+
+.screen-note {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: rgb(255 255 255 / 0.55);
+}
+
+.picker--gamut {
+  --sat: 300px;
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+}
+
+.picker--gamut .react-colorful__saturation {
+  height: var(--sat);
+}
+
+.picker--gamut .react-colorful__hue {
+  height: 28px;
+}
+
+.picker--gamut .react-colorful__pointer {
+  width: 30px;
+  height: 30px;
+}
+
+/* Covers the saturation area above its 12px bottom border */
+.gamut-edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--sat) - 12px);
+  pointer-events: none;
+  border-top-right-radius: 16px;
+  overflow: hidden;
+}
+
+.gamut-edge-area {
+  fill: rgb(255 255 255 / 0.1);
+}
+
+.gamut-edge-line {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.gamut-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: -6px;
+  font-size: 14px;
+  color: rgb(255 255 255 / 0.6);
+  visibility: hidden;
+}
+
+.gamut-legend[data-visible] {
+  visibility: visible;
+}
+
+.gamut-legend i {
+  width: 22px;
+  border-top: 2px dashed #fff;
+}
+
+.gamut-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.gamut-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15);
+}
+
+.gamut-badge {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 12px;
+  background: rgb(255 255 255 / 0.1);
+  color: rgb(255 255 255 / 0.7);
+}
+
+.gamut-badge[data-p3] {
+  background: #fff;
+  color: var(--ink);
+}
+
+.gamut-snippet {
+  font-size: 14px;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.gamut-card-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.gamut-card-text {
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.toggle-knob {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.15);
+  transition: background 0.2s;
+}
+
+.toggle-knob::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.toggle[aria-pressed="true"] .toggle-knob {
+  background: #34c759;
+}
+
+.toggle[aria-pressed="true"] .toggle-knob::after {
+  transform: translateX(16px);
+}
+
+.strips {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  flex: 1;
+}
+
+.strip-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.strip {
+  height: 112px;
+  border-radius: 14px;
+  transition: filter 0.5s ease;
+}
+
+.strips[data-gray] .strip {
+  filter: grayscale(1);
+}
+
+@media (max-width: 900px) {
+  .gamut-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gamut-card {
+    padding: 24px;
+  }
+
+  .picker--gamut {
+    --sat: 260px;
+  }
+
+  .strip {
+    height: 72px;
+  }
+}
+
 /* ---------- Code ---------- */
 
 .code {
