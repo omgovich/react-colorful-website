@@ -76,13 +76,21 @@ export default function Page() {
         </section>
 
         <section id="color-models" className="section models">
-          <div className="section-head">
-            <p className="kicker">Supported color models</p>
-            <h2 className="h2">
-              Built for modern CSS.
-              <br />
-              From HEX to OKLCH.
-            </h2>
+          <div className="section-head split">
+            <div className="models-title">
+              <p className="kicker">Supported color models</p>
+              <h2 className="h2">
+                Built for modern CSS.
+                <br />
+                From HEX to OKLCH.
+              </h2>
+            </div>
+            <a className="pill pill--dark" href={links.playground} target="_blank" rel="noreferrer">
+              Open playground
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
           </div>
           <ColorModels />
         </section>
@@ -107,6 +115,11 @@ export default function Page() {
                 </li>
               ))}
             </ul>
+            <div className="code-actions">
+              <CopyButton value="npm i react-colorful" className="pill pill--dark" label="Copy install command">
+                <code>$ npm i react-colorful</code>
+              </CopyButton>
+            </div>
           </div>
           <div className="code-stage">
             <div className="code-card">
@@ -152,6 +165,11 @@ export default function Page() {
         </div>
         <div className="footer-bottom">
           <span>MIT License · Made by Vlad Shilov</span>
+          <span>
+            <a href={links.docs} target="_blank" rel="noreferrer">Docs</a> ·{" "}
+            <a href={links.playground} target="_blank" rel="noreferrer">Playground</a> ·{" "}
+            <a href={links.npm} target="_blank" rel="noreferrer">npm</a>
+          </span>
           <span>
             Also:{" "}
             <a href="https://github.com/web-padawan/vanilla-colorful" target="_blank" rel="noreferrer">vanilla-colorful</a> ·{" "}
