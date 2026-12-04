@@ -19,7 +19,9 @@ const srgbEdge = (h: number) => {
   // The very top row (v = 1) sits on the edge of both gamuts and reads as "outside" from float
   // noise alone, so the curve starts a hair below it
   for (let i = 0; i <= ROWS; i++) {
-    const v = 1 - Math.max(i, 0.25) / ROWS;
+    // …and ends a hair above black, where every color fits both gamuts and the edge would
+    // collapse into the corner
+    const v = 1 - Math.min(Math.max(i, 0.25), ROWS - 0.25) / ROWS;
     const outside = (s: number) => {
       const [l, c] = okhsvToOklch(h, s, v, "p3");
       return pastEdge(l, c, h, "srgb");
